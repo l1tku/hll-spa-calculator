@@ -1078,21 +1078,10 @@ const tankInfo = {
 
             reloadSpeed: '16s',
 
-            maxClipsHE: '28',
-
-            maxClipsSmoke: '35',
-
-            apDamage: '1300',
-
-            apDirectArmor: 'Very High',
-
-            heDamage: 'Extremely High',
-
-            heDirectArmor: 'Very High',
-
-            heExplosionArmor: 'High',
-
-            heDamageRadius: '36m',
+            rounds: [
+                { label: 'Flying Dustbin', clips: 28, summary: '1300 dmg, Very high, 36 m blast' },
+                { label: 'Smoke', clips: 35, summary: '31 m blast' }
+            ],
 
             munitionsCost: '360',
 
@@ -1416,7 +1405,7 @@ const tankInfo = {
 
             apDamage: '640',
 
-            apDirectArmor: 'Medium',
+            apDirectArmor: 'Very High',
 
             heDamage: '590',
 
@@ -7885,23 +7874,30 @@ function formatPitchAngle(value) {
 
                         ` : ''}
 
-                        ${info.stats.maxClipsAP || info.stats.maxClipsHE || info.stats.maxClipsSmoke ? `
+                        ${info.stats.maxClipsAP || info.stats.maxClipsHE || info.stats.maxClipsSmoke || info.stats.rounds ? `
 
                         <div class="spec-row">
 
                             <div class="spec-label">MAX CLIPS:</div>
 
-                            <div class="spec-value">${[info.stats.maxClipsAP ? `<span style="color: #000000;">AP:</span> ${formatNumericValue(info.stats.maxClipsAP)}` : '', info.stats.maxClipsHE ? `<span style="color: #000000;">HE:</span> ${formatNumericValue(info.stats.maxClipsHE)}` : '', info.stats.maxClipsSmoke ? `<span style="color: #000000;">SMOKE:</span> ${formatNumericValue(info.stats.maxClipsSmoke)}` : ''].filter(Boolean).join(', ')}</div>
+                            <div class="spec-value">${info.stats.rounds ? info.stats.rounds.map((round) => `<span style="color: #000000;">${round.label}:</span> ${formatNumericValue(round.clips)}`).join(', ') : [info.stats.maxClipsAP ? `<span style="color: #000000;">AP:</span> ${formatNumericValue(info.stats.maxClipsAP)}` : '', info.stats.maxClipsHE ? `<span style="color: #000000;">HE:</span> ${formatNumericValue(info.stats.maxClipsHE)}` : '', info.stats.maxClipsSmoke ? `<span style="color: #000000;">SMOKE:</span> ${formatNumericValue(info.stats.maxClipsSmoke)}` : ''].filter(Boolean).join(', ')}</div>
 
                         </div>
 
                         ` : ''}
 
+                        ${Array.isArray(info.stats.rounds) ? info.stats.rounds.map((round) => `
+                        <div class="spec-row">
+                            <div class="spec-label">${round.label}:</div>
+                            <div class="spec-value">${round.summary}</div>
+                        </div>
+                        `).join('') : ''}
+
                         ${info.stats.apDamage ? `
 
                         <div class="spec-row">
 
-                            <div class="spec-label">AP DAMAGE:</div>
+                            <div class="spec-label">AP damage:</div>
 
                             <div class="spec-value">${formatNumericValue(info.stats.apDamage)}</div>
 
@@ -7913,7 +7909,7 @@ function formatPitchAngle(value) {
 
                         <div class="spec-row">
 
-                            <div class="spec-label">AP DIRECT ARMOR:</div>
+                            <div class="spec-label">AP penetration:</div>
 
                             <div class="spec-value">${formatNumericValue(info.stats.apDirectArmor)}</div>
 
@@ -7925,7 +7921,7 @@ function formatPitchAngle(value) {
 
                         <div class="spec-row">
 
-                            <div class="spec-label">HE DAMAGE:</div>
+                            <div class="spec-label">HE damage:</div>
 
                             <div class="spec-value">${formatNumericValue(info.stats.heDamage)}</div>
 
@@ -7937,7 +7933,7 @@ function formatPitchAngle(value) {
 
                         <div class="spec-row">
 
-                            <div class="spec-label">HE DIRECT ARMOR:</div>
+                            <div class="spec-label">HE penetration:</div>
 
                             <div class="spec-value">${formatNumericValue(info.stats.heDirectArmor)}</div>
 
@@ -7949,7 +7945,7 @@ function formatPitchAngle(value) {
 
                         <div class="spec-row">
 
-                            <div class="spec-label">HE EXPLOSION ARMOR:</div>
+                            <div class="spec-label">HE blast penetration:</div>
 
                             <div class="spec-value">${formatNumericValue(info.stats.heExplosionArmor)}</div>
 
@@ -7961,7 +7957,7 @@ function formatPitchAngle(value) {
 
                         <div class="spec-row">
 
-                            <div class="spec-label">HE DAMAGE RADIUS:</div>
+                            <div class="spec-label" title="Explosion radius">Blast:</div>
 
                             <div class="spec-value">${formatNumericValue(info.stats.heDamageRadius)}</div>
 

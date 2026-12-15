@@ -5,6 +5,11 @@
 ### Changed
 - Updated game version compatibility to Hell Let Loose Update 22.
 - Game version link now points to the Update 22 changelog.
+- Field Manual uses Tank Book terms: AP damage, AP penetration, HE damage, HE penetration, HE blast penetration and Blast (Explosion radius).
+- Churchill AVRE shows Flying Dustbin as one round (1300 dmg, Very high, 36 m blast) and Smoke (31 m blast).
+
+### Fixed
+- Panzer III Ausf. N AP penetration now shows Very high, matching the Update 22 game data.
 
 ## [2.2.6] - 2026-11-13
 
