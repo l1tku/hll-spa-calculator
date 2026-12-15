@@ -1,17 +1,16 @@
 # HLL SPA Calculator
 **v2.2.7 - Updated for Hell Let Loose Update 22**
 
-A Precise web-based targeting calculator for Self-Propelled Artillery (SPA) in Hell Let Loose.
+The only truly accurate web-based targeting calculator for Self-Propelled Artillery (SPA) in Hell Let Loose.
 
 ## Features
 
 - **Precise Ballistics:** Built on the game's ballistics internals and validated by our own in-game measurements.
 - **Multi-Vehicle Support:** All six SPA vehicles.
-- **Auto-Calculation**
-- **Height Calculation**
+- **Auto-Calculation & Height Calculation toggles**
 - **Max Reach Readout:** See how far your gun reaches from your current terrain elevation.
-- **Mobile & Desktop Keypad Layout**
 - **Field Manual:** Tank specs, in-game screenshots, and historical photos & notes.
+- **Mobile & Desktop Keypad Layout**
 
 ## Installation & Local Usage
 
@@ -64,49 +63,6 @@ The source code (HTML, CSS, JavaScript) of this project is licensed under the **
 
 > **Note:** The game assets (vehicle images in `/images/tanks`) are **excluded** from this license and remain the intellectual property of their respective owners.
 
-## Version History
+## Changelog
 
-Only the last 5 releases are shown here — the full history lives in [CHANGELOG.md](CHANGELOG.md).
-
-### [2.2.7] - 2026-12-14
-
-#### Changed
-- Updated game version compatibility to Hell Let Loose Update 22.
-- Game version link now points to the Update 22 changelog.
-
-### [2.2.6] - 2026-11-13
-
-#### Added
-- Website link in the HLL Tools modal.
-
-#### Changed
-- Dark Reader lock and dark color scheme.
-- Updated project labels.
-
-#### Fixed
-- White flash on load.
-
-### [2.2.5] - 2026-11-06
-
-#### Changed
-- Terrain Elevation help text.
-
-#### Fixed
-- Help popup images loading late.
-
-### [2.2.4] - 2026-10-14
-
-#### Added
-- Historical photos in the Field Manual history sections.
-
-#### Changed
-- Image viewer: zoom and pan on mobile and desktop, with image captions.
-- Small Field Manual visual tweaks.
-
-### [2.2.3] - 2026-10-13
-
-#### Added
-- **Max reach readout** next to Target Distance (FULL / LITE / keypad) — shows how far you can shoot from your current terrain; red when the distance is out of reach.
-- Tank Info Range shows flat and max uphill reach, e.g. `~23–719m flat · 904m max uphill`.
-
-
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
