@@ -36,7 +36,7 @@ No installation required. Open [HLL SPA Calculator](https://l1tku.github.io/hll-
 - **US:** Sherman M4A3 (105)
 - **Soviet Union:** KV-2
 - **DAK:** Panzer III Ausf.N
-- **Germany:** Sturmpanzer IV (Brummbar)
+- **Germany:** Sturmpanzer IV (Brummbär)
 
 ## Credits
 
