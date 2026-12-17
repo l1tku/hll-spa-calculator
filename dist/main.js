@@ -1080,7 +1080,7 @@ const tankInfo = {
 
             rounds: [
                 { label: 'Flying Dustbin', clips: 28, summary: '1300 dmg, Very high, 36 m blast' },
-                { label: 'Smoke', clips: 35, summary: '31 m blast' }
+                { label: 'Smoke', clips: 35 }
             ],
 
             munitionsCost: '360',
@@ -7886,10 +7886,10 @@ function formatPitchAngle(value) {
 
                         ` : ''}
 
-                        ${Array.isArray(info.stats.rounds) ? info.stats.rounds.map((round) => `
+                        ${Array.isArray(info.stats.rounds) ? info.stats.rounds.filter((round) => round.summary).map((round) => `
                         <div class="spec-row">
                             <div class="spec-label">${round.label}:</div>
-                            <div class="spec-value">${round.summary}</div>
+                            <div class="spec-value">${formatNumericValue(round.summary)}</div>
                         </div>
                         `).join('') : ''}
 
