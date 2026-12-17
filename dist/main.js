@@ -1692,7 +1692,7 @@ function updateMilRangeText() {
 
             if (Number.isFinite(minReach) && flatReach !== null && slopeReach !== null) {
 
-                rangeDisplay = `~${Math.round(minReach)}–${Math.round(flatReach)}m flat · ${Math.round(slopeReach)}m max uphill`;
+                rangeDisplay = `~${Math.round(minReach)}–${Math.round(flatReach)}m flat, ${Math.round(slopeReach)}m max uphill`;
 
             }
 
@@ -2432,7 +2432,7 @@ function showQuickstepToast() {
 
         toast.className = 'quickstep-toast';
 
-        toast.textContent = 'TIP: Hold Shift and press −/+ for ±5 · Hold Ctrl for ±25';
+        toast.textContent = 'TIP: Hold Shift and press −/+ for ±5. Hold Ctrl for ±25';
 
         toast.addEventListener('click', function() { toast.remove(); });
 
@@ -8816,11 +8816,11 @@ function wireUpEventListeners() {
 
                 } else if (delta < 0) {
 
-                    btn.title = 'Click -1 · Hold Shift for -5 · Hold Ctrl for -25';
+                    btn.title = 'Click -1. Hold Shift for -5. Hold Ctrl for -25';
 
                 } else {
 
-                    btn.title = 'Click +1 · Hold Shift for +5 · Hold Ctrl for +25';
+                    btn.title = 'Click +1. Hold Shift for +5. Hold Ctrl for +25';
 
                 }
 
