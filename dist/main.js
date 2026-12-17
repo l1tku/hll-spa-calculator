@@ -1079,9 +1079,15 @@ const tankInfo = {
             reloadSpeed: '16s',
 
             rounds: [
-                { label: 'Flying Dustbin', clips: 28, summary: '1300 dmg, Very high, 36 m blast' },
+                { label: 'Flying Dustbin', clips: 28 },
                 { label: 'Smoke', clips: 35 }
             ],
+
+            apDamage: '1300',
+
+            apDirectArmor: 'Very High',
+
+            heDamageRadius: '36m',
 
             munitionsCost: '360',
 
@@ -7885,13 +7891,6 @@ function formatPitchAngle(value) {
                         </div>
 
                         ` : ''}
-
-                        ${Array.isArray(info.stats.rounds) ? info.stats.rounds.filter((round) => round.summary).map((round) => `
-                        <div class="spec-row">
-                            <div class="spec-label">${round.label}:</div>
-                            <div class="spec-value">${formatNumericValue(round.summary)}</div>
-                        </div>
-                        `).join('') : ''}
 
                         ${info.stats.apDamage ? `
 
